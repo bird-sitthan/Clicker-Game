@@ -1,0 +1,67 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #d9c29c;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  background: #5c3b1e;
+  color: white;
+}
+
+main {
+  display: flex;
+  min-height: 90vh;
+}
+
+#game {
+  width: 50%;
+  text-align: center;
+  padding: 50px;
+  background: #87ceeb;
+}
+
+#shop {
+  width: 50%;
+  padding: 30px;
+  background: #eee;
+}
+
+#wood-count {
+  font-size: 40px;
+}
+
+#tree-button {
+  font-size: 150px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+#tree-button:hover {
+  transform: scale(1.1);
+}
+
+#upgrade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upgrade {
+  padding: 15px;
+  background: white;
+  border: 2px solid #8b5a2b;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.upgrade:hover {
+  background: #f5e6c8;
+}
