@@ -1,0 +1,22 @@
+#pokedex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#pokedex div {
+  width: 150px;
+  padding: 10px;
+  text-align: center;
+  border: 1px solid black;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#pokedex div:hover {
+  background-color: lightgray;
+}
+
+#pokedex img {
+  width: 120px;
+}
