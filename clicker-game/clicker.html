@@ -1,65 +1,138 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="clicker-stye.css">
-</head>
-<body>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Woodcutter Clicker</title>
-  <link rel="stylesheet" href="style.css">
-</head>
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Byte Clicker — JS DOM Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="clicker-stye.css" />
+  </head>
+  <body>
+    <!-- ===================================================================
+         SLIDE 29-30 : Form Validation
+         Name-entry overlay. Submitting the form is intercepted with
+         preventDefault() so the page never actually reloads.
+    ==================================================================== -->
+    <div class="overlay" id="name-overlay">
+      <form class="name-card" id="name-form">
+        <p class="name-eyebrow">// ก่อนเริ่ม</p>
+        <h1 class="name-title">ตั้งชื่อโปรแกรมเมอร์ของคุณ</h1>
+        <p class="name-sub">ชื่อนี้จะโชว์บนหน้าเกม เก็บไว้ใน localStorage</p>
+        <input
+          id="player-name-input"
+          class="name-input"
+          type="text"
+          placeholder="เช่น dev_kim"
+          required
+          minlength="2"
+          autocomplete="off"
+        />
+        <span class="name-error" id="name-error"></span>
+        <button type="submit" class="name-submit">เริ่มคอมไพล์ →</button>
+      </form>
+    </div>
 
-<body>
+    <main class="game">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">&lt;/&gt;</span>
+          <div>
+            <h1 class="brand-title">BYTE CLICKER</h1>
+            <p class="brand-sub" id="player-greeting">กำลังโหลด...</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="icon-btn" aria-label="สลับธีม">
+            🌙 <span id="theme-label">Dark</span>
+          </button>
+          <button id="reset-btn" class="icon-btn danger">↺ รีเซ็ต</button>
+        </div>
+      </header>
 
-  <header>
-    <h1>🌲 Woodcutter Clicker</h1>
-  </header>
+      <section class="board">
+        <!-- LEFT : Click stage -->
+        <div class="stage">
+          <div class="score-panel">
+            <p class="score-label">BYTES</p>
+            <p class="score-value" id="power">0</p>
+          </div>
 
-  <main>
+          <div class="click-zone">
+            <button id="click-target" class="click-target">
+              <span class="bracket">&lt;/&gt;</span>
+              <span class="cursor-blink">▍</span>
+            </button>
+            <p class="click-hint">คลิกเพื่อคอมไพล์ byte</p>
+          </div>
 
-    <!-- Left side -->
-    <section id="game">
+          <div class="stats-row">
+            <div class="stat-pill">
+              <span class="stat-label">Byte / คลิก</span>
+              <span class="stat-value" id="power-per-click">1</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Byte / วินาที</span>
+              <span class="stat-value" id="auto-power">0</span>
+            </div>
+          </div>
 
-      <h2 id="wood-count">0 Wood</h2>
+          <!-- SLIDE 20-24 : createElement / append / remove
+               Floating "+N" numbers get created here on every click,
+               then remove themselves after their animation finishes. -->
+          <div id="particle-layer" class="particle-layer"></div>
+        </div>
 
-      <p id="wood-per-second">
-        per second: 0
-      </p>
+        <!-- RIGHT : Upgrades (event delegation lives on this container) -->
+        <div class="upgrades" id="upgrades-list">
+          <h2 class="upgrades-title">UPGRADES</h2>
 
-      <button id="tree-button">
-        🌲
-      </button>
+          <button class="upgrade-card" id="power-upgrade" data-upgrade="power">
+            <div class="upgrade-main">
+              <h3 class="upgrade-name">Faster Compiler</h3>
+              <p class="upgrade-desc">เพิ่ม byte ต่อคลิก +1</p>
+              <span class="upgrade-level">Level <span id="power-level">0</span></span>
+            </div>
+            <div class="upgrade-cost">
+              <span>Cost</span>
+              <span id="power-cost">25</span>
+            </div>
+          </button>
 
-      <p>Click the tree to chop wood!</p>
+          <button class="upgrade-card" id="auto-upgrade" data-upgrade="auto">
+            <div class="upgrade-main">
+              <h3 class="upgrade-name">Auto Script</h3>
+              <p class="upgrade-desc">รัน script อัตโนมัติ +1 byte/วินาที</p>
+              <span class="upgrade-level">Level <span id="auto-level">0</span></span>
+            </div>
+            <div class="upgrade-cost">
+              <span>Cost</span>
+              <span id="auto-cost">75</span>
+            </div>
+          </button>
 
-    </section>
+          <button class="upgrade-card" id="mega-upgrade" data-upgrade="mega">
+            <div class="upgrade-main">
+              <h3 class="upgrade-name">Cloud Server</h3>
+              <p class="upgrade-desc">เพิ่มพลังอัตโนมัติก้อนใหญ่ +5 byte/วินาที</p>
+              <span class="upgrade-level">Level <span id="mega-level">0</span></span>
+            </div>
+            <div class="upgrade-cost">
+              <span>Cost</span>
+              <span id="mega-cost">300</span>
+            </div>
+          </button>
 
+          <p class="upgrades-note" id="upgrades-note">
+            แตะการ์ดเพื่ออัปเกรด — ปุ่มจะเรืองแสงเมื่อคุณซื้อได้
+          </p>
+        </div>
+      </section>
+    </main>
 
-    <!-- Right side -->
-    <section id="shop">
-
-      <h2>Shop</h2>
-
-      <div id="upgrade-list">
-
-        <!-- Upgrade cards will be created by JavaScript -->
-
-      </div>
-
-    </section>
-
-  </main>
-
-  <script src="script.js"></script>
-
-</body>
-</html>
-</body>
+    <script src="clicker-script.js"></script>
+  </body>
 </html>
