@@ -49,5 +49,3 @@ The other folders are step-by-step DOM exercises. Work through them in order. Ea
    driven by the click events from step 3.
 6. **`06-todo-list/`** — put it all together: a working to-do list
    (add, delete, mark done).
-
-Stuck? Check out the `solution` branch (`git checkout solution`) to compare.
